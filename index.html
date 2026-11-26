@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3A0E12" />
+  <meta name="description" content="Digital Wedding Invitation — Putri & Fahmi" />
+  <title>Putri & Fahmi — Wedding Invitation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Josefin+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="is-locked">
+  <div class="phone-shell">
+    <div class="phone-frame" id="app">
+
+      <!-- ========== [1] COVER ========== -->
+      <section class="section section-cover" id="cover" data-section="0">
+        <div class="cover-media">
+          <img id="img-cover" src="" alt="Cover Putri & Fahmi" loading="eager" />
+          <div class="cover-overlay"></div>
+        </div>
+        <div class="cover-top">
+          <p class="cover-tagline">The wait is finally over!</p>
+          <img id="img-logo-cover" class="cover-logo" src="" alt="P & F" />
+        </div>
+        <div class="cover-bottom">
+          <button type="button" class="scroll-hint" id="scroll-to-opening" aria-label="Scroll down">
+            <span class="scroll-hint__chevron"></span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ========== [2] OPENING / WELCOME ========== -->
+      <section class="section section-opening" id="opening" data-section="1">
+        <div class="opening-photo reveal">
+          <img id="img-opening" src="" alt="Putri & Fahmi" loading="lazy" />
+          <img id="img-logo-names" class="opening-names-img" src="" alt="Putri & Fahmi" />
+        </div>
+        <div class="opening-content reveal">
+          <p class="opening-dear">dear,</p>
+          <p class="opening-guest" id="guest-name">Family and Friends</p>
+          <p class="opening-invite italic">You are invited to witness and celebrate our special day</p>
+          <button type="button" class="btn btn-maroon" id="btn-open">OPEN INVITATION</button>
+        </div>
+      </section>
+
+      <!-- Konten undangan (tersembunyi sampai dibuka) -->
+      <div id="invitation-content" class="invitation-content is-hidden" aria-hidden="true">
+
+        <!-- ========== [3] PROFILE ========== -->
+        <section class="section section-profile" id="profile" data-section="2">
+          <div class="profile-header reveal">
+            <img id="img-bismillah" class="bismillah-img" src="" alt="Bismillahirrahmanirrahim" />
+            <p class="profile-salam" id="profile-salam"></p>
+            <p class="profile-invite italic" id="profile-invite"></p>
+          </div>
+
+          <!-- Bride -->
+          <article class="couple-block couple-block--bride reveal">
+            <img id="img-title-bride" class="couple-title-img couple-title-img--bride" src="" alt="The Bride" />
+            <div class="couple-photo">
+              <img id="img-bride" src="" alt="The Bride" loading="lazy" />
+              <h3 class="couple-name" id="bride-fullname">—</h3>
+            </div>
+            <div class="couple-meta couple-meta--bride">
+              <a class="couple-ig" id="bride-ig" href="#" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                <span id="bride-ig-handle">@</span>
+              </a>
+              <p class="couple-caption" id="bride-caption"></p>
+            </div>
+          </article>
+
+          <!-- Groom -->
+          <article class="couple-block couple-block--groom reveal">
+            <img id="img-title-groom" class="couple-title-img couple-title-img--groom" src="" alt="The Groom" />
+            <div class="couple-photo">
+              <img id="img-groom" src="" alt="The Groom" loading="lazy" />
+              <h3 class="couple-name" id="groom-fullname">—</h3>
+            </div>
+            <div class="couple-meta couple-meta--groom">
+              <p class="couple-caption" id="groom-caption"></p>
+              <a class="couple-ig" id="groom-ig" href="#" target="_blank" rel="noopener">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+                <span id="groom-ig-handle">@</span>
+              </a>
+            </div>
+          </article>
+        </section>
+
+        <!-- ========== [4] OUR STORY ========== -->
+        <section class="section section-story" id="story" data-section="3">
+          <div class="story-photo story-photo--main reveal">
+            <img id="img-story-1" src="" alt="Our story" loading="lazy" />
+            <img id="img-title-story" class="story-title-img" src="" alt="The Story" />
+          </div>
+
+          <div class="story-chapters reveal" id="story-chapters"></div>
+
+          <div class="story-photo story-photo--secondary reveal">
+            <img id="img-story-2" src="" alt="Our story" loading="lazy" />
+          </div>
+
+          <blockquote class="story-quote reveal" id="story-quote"></blockquote>
+        </section>
+
+        <!-- ========== [5] SAVE THE DATE ========== -->
+        <section class="section section-date" id="save-the-date" data-section="4">
+          <span class="side-label">DETAILS</span>
+          <div class="date-hero reveal">
+            <img id="img-save" src="" alt="Save the Date" loading="lazy" />
+            <img id="img-title-save" class="date-title-img" src="" alt="Save the Date" />
+          </div>
+
+          <div class="events reveal" id="events-list"></div>
+
+          <div class="location-block reveal">
+            <p class="event-title">Location</p>
+            <p class="location-name" id="location-name"></p>
+            <p class="location-address" id="location-address"></p>
+            <a class="btn btn-maroon" id="btn-maps" href="#" target="_blank" rel="noopener">SEE LOCATION</a>
+          </div>
+
+          <div class="date-footer reveal">
+            <p class="date-big" id="date-big">12 | 12 | 2026</p>
+          </div>
+        </section>
+
+        <!-- ========== [6] OUR MOMENT / GALLERY ========== -->
+        <section class="section section-gallery-preview" id="gallery-preview" data-section="5">
+          <div class="gallery-header reveal">
+            <p class="label-sans">Our Moment</p>
+            <img id="img-gallery-names" class="gallery-names-img" src="" alt="Putri & Fahmi" />
+          </div>
+          <div class="gallery-preview-row reveal">
+            <button type="button" class="gallery-thumb btn-open-gallery" aria-label="Open gallery">
+              <img id="img-gp1" src="" alt="" loading="lazy" />
+            </button>
+            <button type="button" class="gallery-thumb btn-open-gallery" aria-label="Open gallery">
+              <img id="img-gp2" src="" alt="" loading="lazy" />
+            </button>
+          </div>
+        </section>
+
+        <!-- Gallery overlay -->
+        <div class="gallery-overlay" id="gallery-overlay" hidden>
+          <button type="button" class="gallery-close" id="gallery-close" aria-label="Close gallery">×</button>
+          <div class="gallery-overlay-header">
+            <p class="label-sans">Our Moment</p>
+            <h2 class="script" id="gallery-couple-names">Putri &amp; Fahmi</h2>
+          </div>
+          <div class="gallery-track-wrap">
+            <div class="gallery-track" id="gallery-track"></div>
+          </div>
+          <p class="gallery-caption italic">To have and to hold from this day forward</p>
+        </div>
+
+        <!-- Lightbox -->
+        <div class="lightbox" id="lightbox" hidden>
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+          <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">‹</button>
+          <img id="lightbox-img" src="" alt="" />
+          <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">›</button>
+        </div>
+
+        <!-- ========== [7] RSVP ========== -->
+        <section class="section section-rsvp" id="rsvp" data-section="6">
+          <div class="rsvp-header reveal">
+            <img id="img-title-rsvp" class="rsvp-title-img" src="" alt="Please kindly RSVP" />
+            <p class="rsvp-intro italic" id="rsvp-intro"></p>
+          </div>
+
+          <form class="rsvp-form reveal" id="rsvp-form" novalidate>
+            <label class="field">
+              <span class="field-label">Nama Anda</span>
+              <input type="text" name="name" id="rsvp-name" required autocomplete="name" />
+            </label>
+
+            <label class="field">
+              <span class="field-label">Jumlah Tamu</span>
+              <select name="guests" id="rsvp-guests" required>
+                <option value="1">1</option>
+                <option value="2" selected>2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+              </select>
+            </label>
+
+            <fieldset class="field field-attendance">
+              <legend class="field-label">Apakah Anda Akan Hadir</legend>
+              <label class="radio-card">
+                <span>Ya, saya akan hadir</span>
+                <input type="radio" name="attendance" value="Hadir" required />
+              </label>
+              <label class="radio-card">
+                <span>Maaf, tidak bisa hadir</span>
+                <input type="radio" name="attendance" value="Tidak Hadir" />
+              </label>
+            </fieldset>
+
+            <label class="field">
+              <span class="field-label">Ucapan & Doa</span>
+              <textarea name="wishes" id="rsvp-wishes" rows="3" placeholder="Tuliskan doa dan ucapan Anda…"></textarea>
+            </label>
+
+            <button type="submit" class="btn btn-rsvp">Konfirmasi Kehadiran</button>
+            <p class="form-status" id="form-status" role="status"></p>
+          </form>
+        </section>
+
+        <!-- ========== [8] WISHES ========== -->
+        <section class="section section-wishes" id="wishes" data-section="7">
+          <div class="wishes-header reveal">
+            <img id="img-title-wishes" class="wishes-title-img" src="" alt="Your Beautiful Wishes" />
+          </div>
+          <div class="wishes-list" id="wishes-list"></div>
+        </section>
+
+        <!-- ========== [9] WEDDING GIFT ========== -->
+        <section class="section section-gift" id="gift" data-section="8">
+          <div class="gift-header reveal">
+            <img id="img-title-gift" class="gift-title-img" src="" alt="Wedding Gift" />
+            <hr class="gift-line" />
+          </div>
+          <p class="gift-intro italic reveal" id="gift-intro"></p>
+          <div class="gift-cards reveal" id="gift-cards"></div>
+          <div class="gift-address reveal" id="gift-address"></div>
+          <div class="copy-toast" id="copy-toast" hidden>Berhasil disalin</div>
+        </section>
+
+        <!-- ========== [10] SEE YOU / FOOTER ========== -->
+        <section class="section section-see-you" id="see-you" data-section="9">
+          <div class="see-you-layout reveal">
+            <img id="img-title-see-you" class="see-you-title-img" src="" alt="See You There!" />
+            <div class="see-you-photo">
+              <img id="img-footer" src="" alt="Putri & Fahmi" loading="lazy" />
+            </div>
+          </div>
+          <div class="see-you-meta reveal">
+            <span id="footer-names">Putri &amp; Fahmi</span>
+            <span class="footer-date" id="footer-date">12 . 12 . 26</span>
+          </div>
+        </section>
+
+        <footer class="site-footer">
+          <p class="footer-crafted" id="crafted-by">crafted with love</p>
+        </footer>
+
+      </div><!-- /invitation-content -->
+
+      <!-- ========== GLOBAL UI ========== -->
+      <div class="now-playing" id="now-playing" hidden>
+        <span class="now-playing-dot"></span>
+        <span id="now-playing-text">Now playing: —</span>
+      </div>
+
+      <button type="button" class="music-btn" id="music-btn" aria-label="Toggle music" aria-pressed="false">
+        <svg class="icon-speaker" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path class="waves" d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg class="icon-muted" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" hidden>
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+
+      <nav class="scroll-dots" id="scroll-dots" aria-label="Section navigation"></nav>
+
+      <audio id="bg-music" loop preload="metadata">
+        <source id="music-source" src="" />
+      </audio>
+
+    </div><!-- /phone-frame -->
+  </div><!-- /phone-shell -->
+
+  <script src="config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
