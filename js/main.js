@@ -293,7 +293,7 @@
   }
 
   /* ============================================================
-     3. OPEN INVITATION (page-open animation)
+     3. OPEN INVITATION — langsung ke halaman berikutnya
      ============================================================ */
   function openInvitation() {
     if (invitationOpened) return;
@@ -310,47 +310,46 @@
     nowPlaying.hidden = true;
     playMusic();
 
+    // Langsung tutup Cover & Opening, masuk ke konten undangan
+    [cover, opening].forEach((el) => {
+      if (!el) return;
+      el.classList.add("is-closed");
+      el.setAttribute("aria-hidden", "true");
+      el.removeAttribute("data-section");
+    });
+
+    document.body.classList.remove("is-locked");
     invitationContent.classList.remove("is-hidden");
     invitationContent.setAttribute("aria-hidden", "false");
     invitationContent.classList.add("is-page-enter");
 
-    const finishOpen = () => {
-      document.body.classList.remove("is-locked");
+    window.scrollTo(0, 0);
+    if (profile) {
+      profile.scrollIntoView({ behavior: "auto", block: "start" });
+    }
+    observeReveals();
+    buildScrollDots();
+
+    const cleanup = () => {
+      invitationContent.classList.remove("is-page-enter");
       if (pageOpen) {
         pageOpen.classList.remove("is-active");
         pageOpen.hidden = true;
         pageOpen.setAttribute("aria-hidden", "true");
       }
-      invitationContent.classList.remove("is-page-enter");
-
-      // Cover & Opening hilang total — tidak bisa di-scroll balik
-      [cover, opening].forEach((el) => {
-        if (!el) return;
-        el.classList.add("is-closed");
-        el.setAttribute("aria-hidden", "true");
-        el.removeAttribute("data-section");
-      });
-
-      window.scrollTo(0, 0);
-      if (profile) {
-        profile.scrollIntoView({ behavior: "auto", block: "start" });
-      }
-      observeReveals();
-      buildScrollDots();
     };
 
     if (reduceMotion || !pageOpen) {
-      finishOpen();
+      cleanup();
       return;
     }
 
+    // Overlay page-turn singkat di atas halaman berikutnya
     pageOpen.hidden = false;
     pageOpen.setAttribute("aria-hidden", "false");
-    // Force reflow so animation restarts cleanly
     void pageOpen.offsetWidth;
     pageOpen.classList.add("is-active");
-
-    window.setTimeout(finishOpen, 1150);
+    window.setTimeout(cleanup, 900);
   }
 
   /* ============================================================
