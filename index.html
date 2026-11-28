@@ -29,6 +29,7 @@
         </div>
         <div class="cover-bottom">
           <button type="button" class="scroll-hint" id="scroll-to-opening" aria-label="Scroll down">
+            <span class="scroll-hint__pulse" aria-hidden="true"></span>
             <span class="scroll-hint__chevron"></span>
           </button>
         </div>
@@ -44,9 +45,17 @@
           <p class="opening-dear">dear,</p>
           <p class="opening-guest" id="guest-name">Family and Friends</p>
           <p class="opening-invite italic">You are invited to witness and celebrate our special day</p>
-          <button type="button" class="btn btn-maroon" id="btn-open">OPEN INVITATION</button>
+          <button type="button" class="btn btn-maroon btn-open-invite" id="btn-open">
+            <span>OPEN INVITATION</span>
+          </button>
         </div>
       </section>
+
+      <!-- Overlay animasi buka halaman -->
+      <div class="page-open" id="page-open" hidden aria-hidden="true">
+        <div class="page-open__sheet page-open__sheet--front"></div>
+        <div class="page-open__sheet page-open__sheet--back"></div>
+      </div>
 
       <!-- Konten undangan (tersembunyi sampai dibuka) -->
       <div id="invitation-content" class="invitation-content is-hidden" aria-hidden="true">

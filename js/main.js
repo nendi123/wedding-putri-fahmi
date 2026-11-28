@@ -320,27 +320,57 @@
   }
 
   /* ============================================================
-     3. OPEN INVITATION
+     3. OPEN INVITATION (page-open animation)
      ============================================================ */
   function openInvitation() {
     if (invitationOpened) return;
     invitationOpened = true;
 
-    document.body.classList.remove("is-locked");
-    invitationContent.classList.remove("is-hidden");
-    invitationContent.setAttribute("aria-hidden", "false");
-    nowPlaying.hidden = true;
+    const pageOpen = $("#page-open");
+    const cover = $("#cover");
+    const opening = $("#opening");
+    const profile = $("#profile");
+    const reduceMotion =
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    nowPlaying.hidden = true;
     playMusic();
 
-    requestAnimationFrame(() => {
-      const profile = $("#profile");
+    invitationContent.classList.remove("is-hidden");
+    invitationContent.setAttribute("aria-hidden", "false");
+    invitationContent.classList.add("is-page-enter");
+
+    if (cover) cover.classList.add("is-dimmed");
+    if (opening) opening.classList.add("is-dimmed");
+
+    const finishOpen = () => {
+      document.body.classList.remove("is-locked");
+      if (pageOpen) {
+        pageOpen.classList.remove("is-active");
+        pageOpen.hidden = true;
+        pageOpen.setAttribute("aria-hidden", "true");
+      }
+      invitationContent.classList.remove("is-page-enter");
       if (profile) {
-        profile.scrollIntoView({ behavior: "smooth", block: "start" });
+        profile.scrollIntoView({ behavior: "auto", block: "start" });
       }
       observeReveals();
       buildScrollDots();
-    });
+    };
+
+    if (reduceMotion || !pageOpen) {
+      finishOpen();
+      return;
+    }
+
+    pageOpen.hidden = false;
+    pageOpen.setAttribute("aria-hidden", "false");
+    // Force reflow so animation restarts cleanly
+    void pageOpen.offsetWidth;
+    pageOpen.classList.add("is-active");
+
+    window.setTimeout(finishOpen, 1150);
   }
 
   /* ============================================================
