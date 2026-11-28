@@ -1692,12 +1692,9 @@ body.on-dark .music-btn {
   }
 }
 
-.section-cover.is-dimmed,
-.section-opening.is-dimmed {
-  transition: opacity 0.6s ease, filter 0.6s ease;
-  opacity: 0.35;
-  filter: blur(1px);
-  pointer-events: none;
+.section-cover.is-closed,
+.section-opening.is-closed {
+  display: none !important;
 }
 
 /* Photo subtle zoom when revealed */

@@ -341,9 +341,6 @@
     invitationContent.setAttribute("aria-hidden", "false");
     invitationContent.classList.add("is-page-enter");
 
-    if (cover) cover.classList.add("is-dimmed");
-    if (opening) opening.classList.add("is-dimmed");
-
     const finishOpen = () => {
       document.body.classList.remove("is-locked");
       if (pageOpen) {
@@ -352,6 +349,16 @@
         pageOpen.setAttribute("aria-hidden", "true");
       }
       invitationContent.classList.remove("is-page-enter");
+
+      // Cover & Opening hilang total — tidak bisa di-scroll balik
+      [cover, opening].forEach((el) => {
+        if (!el) return;
+        el.classList.add("is-closed");
+        el.setAttribute("aria-hidden", "true");
+        el.removeAttribute("data-section");
+      });
+
+      window.scrollTo(0, 0);
       if (profile) {
         profile.scrollIntoView({ behavior: "auto", block: "start" });
       }
@@ -398,29 +405,37 @@
 
   function buildScrollDots() {
     const nav = $("#scroll-dots");
-    const sections = $$("[data-section]");
-    nav.innerHTML = sections
+    const sections = $$("[data-section]").filter(
+      (el) => !el.classList.contains("is-closed")
+    );
+
+    // Hindari double-binding jika dipanggil ulang setelah open
+    const freshNav = nav.cloneNode(false);
+    nav.parentNode.replaceChild(freshNav, nav);
+    freshNav.id = "scroll-dots";
+
+    freshNav.innerHTML = sections
       .map(
-        (_, i) =>
-          `<button type="button" data-dot="${i}" aria-label="Section ${i + 1}"></button>`
+        (s, i) =>
+          `<button type="button" data-dot="${i}" data-target="${s.id}" aria-label="Section ${i + 1}"></button>`
       )
       .join("");
 
-    nav.addEventListener("click", (e) => {
+    freshNav.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-dot]");
       if (!btn) return;
-      const target = $(`[data-section="${btn.dataset.dot}"]`);
+      const target = document.getElementById(btn.dataset.target);
       if (target) target.scrollIntoView({ behavior: "smooth" });
     });
 
-    const dots = $$("[data-dot]", nav);
+    const dots = $$("[data-dot]", freshNav);
     const sectionIo = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          const idx = entry.target.getAttribute("data-section");
+          const id = entry.target.id;
           dots.forEach((d) =>
-            d.classList.toggle("is-active", d.dataset.dot === idx)
+            d.classList.toggle("is-active", d.dataset.target === id)
           );
           const isDark = entry.target.id === "wishes";
           document.body.classList.toggle("on-dark", isDark);
