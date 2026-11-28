@@ -1,0 +1,9 @@
+{
+  "name": "wedding-putri-fahmi",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Digital wedding invitation — Putri & Fahmi",
+  "dependencies": {
+    "@neondatabase/serverless": "^0.10.4"
+  }
+}

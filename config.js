@@ -140,9 +140,16 @@ window.WEDDING_CONFIG = {
   },
   craftedBy: "crafted with love",
 
-  /* ---------- RSVP Backend ---------- */
+  /* ---------- RSVP Backend ----------
+   * Mode: "local" | "neon" | "appscript" | "supabase"
+   * - local     : simpan di localStorage (demo lokal)
+   * - neon      : Vercel API + Neon Postgres  ← disarankan untuk production
+   * - appscript : Google Apps Script Web App
+   * - supabase  : Supabase REST
+   */
   rsvp: {
-    mode: "local",
+    mode: "neon",
+    apiUrl: "/api/rsvp",
     appscriptUrl: "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec",
     supabase: {
       url: "https://YOUR_PROJECT.supabase.co",

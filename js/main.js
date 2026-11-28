@@ -447,6 +447,10 @@
       .replace(/"/g, "&quot;");
   }
 
+  function neonApiUrl() {
+    return (CFG.rsvp && CFG.rsvp.apiUrl) || "/api/rsvp";
+  }
+
   async function loadWishes() {
     const mode = CFG.rsvp.mode;
     if (mode === "appscript" && CFG.rsvp.appscriptUrl.includes("YOUR_SCRIPT")) {
@@ -455,6 +459,13 @@
     }
 
     try {
+      if (mode === "neon") {
+        const res = await fetch(neonApiUrl());
+        if (!res.ok) throw new Error("Neon API error");
+        const data = await res.json();
+        renderWishes(Array.isArray(data) ? data : data.wishes || []);
+        return;
+      }
       if (mode === "appscript") {
         const res = await fetch(CFG.rsvp.appscriptUrl);
         const data = await res.json();
@@ -491,6 +502,17 @@
     ) {
       saveLocalWish(payload);
       return { ok: true };
+    }
+
+    if (mode === "neon") {
+      const res = await fetch(neonApiUrl(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Neon API error");
+      return { ok: true, wish: data.wish };
     }
 
     if (mode === "appscript") {

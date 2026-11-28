@@ -49,6 +49,41 @@ Edit **`config.js`**: nama, tanggal, lokasi, rekening, cerita, path foto, mode R
 9. Wedding Gift — rekening + alamat  
 10. See You There  
 
-## RSVP
+## RSVP + Neon (disarankan untuk Vercel)
 
-Di `config.js` → `rsvp.mode`: `"local"` | `"appscript"` | `"supabase"`.
+Mode production memakai **Vercel Serverless API** + **Neon Postgres**.
+
+### 1. Buat database Neon
+
+1. Buka [console.neon.tech](https://console.neon.tech) → buat project
+2. Buka **SQL Editor**, paste isi `rsvp/neon.sql`, lalu Run
+3. Copy **Connection string** (Postgres URL)
+
+### 2. Set env di Vercel
+
+Project → **Settings → Environment Variables**:
+
+| Name | Value |
+|------|--------|
+| `DATABASE_URL` | `postgresql://...` dari Neon |
+
+Centang Production (dan Preview jika mau).
+
+### 3. Deploy ulang
+
+Push perubahan ini, atau di Vercel klik **Redeploy**. Pastikan dependency ter-install (`package.json` sudah ada `@neondatabase/serverless`).
+
+Di `config.js` sudah diset:
+
+```js
+rsvp: {
+  mode: "neon",
+  apiUrl: "/api/rsvp",
+}
+```
+
+Endpoint:
+- `GET  /api/rsvp` — daftar doa/ucapan
+- `POST /api/rsvp` — kirim RSVP + doa
+
+Mode lain: `"local"` | `"appscript"` | `"supabase"`.
