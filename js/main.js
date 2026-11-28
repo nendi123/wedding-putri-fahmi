@@ -22,8 +22,7 @@
   const invitationContent = $("#invitation-content");
 
   let invitationOpened = false;
-  let galleryAutoScrollId = null;
-  let lightboxIndex = 0;
+  let galleryIndex = 0;
 
   /* ============================================================
      1. APPLY CONFIG → DOM
@@ -189,110 +188,84 @@
     }, 2200);
   }
 
-  /* ---------- Gallery ---------- */
+  /* ---------- Gallery (page + horizontal snap) ---------- */
+  function updateGalleryCounter() {
+    const el = $("#gallery-counter");
+    if (!el) return;
+    const total = (CFG.images.gallery || []).length || 1;
+    el.textContent = `${galleryIndex + 1} / ${total}`;
+  }
+
   function renderGallery() {
     const track = $("#gallery-track");
-    track.innerHTML = CFG.images.gallery
+    if (!track) return;
+
+    track.innerHTML = (CFG.images.gallery || [])
       .map(
         (src, i) => `
-      <button type="button" class="gallery-item" data-index="${i}" aria-label="Open photo ${i + 1}">
-        <img src="${src}" alt="Gallery ${i + 1}" loading="lazy" />
-      </button>`
+      <figure class="gallery-slide" data-index="${i}">
+        <img src="${src}" alt="Gallery ${i + 1}" loading="${i === 0 ? "eager" : "lazy"}" />
+      </figure>`
       )
       .join("");
 
-    track.addEventListener("click", (e) => {
-      const item = e.target.closest(".gallery-item");
-      if (!item) return;
-      openLightbox(Number(item.dataset.index));
-    });
+    track.addEventListener(
+      "scroll",
+      () => {
+        const width = track.clientWidth || 1;
+        const next = Math.round(track.scrollLeft / width);
+        if (next !== galleryIndex) {
+          galleryIndex = Math.max(
+            0,
+            Math.min(next, (CFG.images.gallery || []).length - 1)
+          );
+          updateGalleryCounter();
+        }
+      },
+      { passive: true }
+    );
 
-    initGalleryDrag(track);
+    updateGalleryCounter();
   }
 
   function openGallery() {
-    const overlay = $("#gallery-overlay");
-    overlay.hidden = false;
+    const page = $("#gallery-overlay");
+    const track = $("#gallery-track");
+    if (!page || !track) return;
+
+    page.hidden = false;
     document.body.style.overflow = "hidden";
-    startGalleryAutoScroll();
+    galleryIndex = 0;
+    track.scrollLeft = 0;
+    updateGalleryCounter();
+
+    requestAnimationFrame(() => {
+      page.classList.add("is-open");
+      track.focus({ preventScroll: true });
+    });
   }
 
   function closeGallery() {
-    $("#gallery-overlay").hidden = true;
-    stopGalleryAutoScroll();
-    if (invitationOpened) document.body.style.overflow = "";
+    const page = $("#gallery-overlay");
+    if (!page) return;
+
+    page.classList.remove("is-open");
+    window.setTimeout(() => {
+      page.hidden = true;
+      if (invitationOpened) document.body.style.overflow = "";
+    }, 450);
   }
 
-  function startGalleryAutoScroll() {
-    stopGalleryAutoScroll();
+  function navGallery(dir) {
     const track = $("#gallery-track");
-    galleryAutoScrollId = setInterval(() => {
-      if (track.classList.contains("is-dragging")) return;
-      track.scrollLeft += 0.6;
-      if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 2) {
-        track.scrollLeft = 0;
-      }
-    }, 30);
-  }
-
-  function stopGalleryAutoScroll() {
-    if (galleryAutoScrollId) {
-      clearInterval(galleryAutoScrollId);
-      galleryAutoScrollId = null;
-    }
-  }
-
-  function initGalleryDrag(track) {
-    let isDown = false;
-    let startX = 0;
-    let scrollLeft = 0;
-
-    const start = (x) => {
-      isDown = true;
-      track.classList.add("is-dragging");
-      startX = x;
-      scrollLeft = track.scrollLeft;
-      stopGalleryAutoScroll();
-    };
-    const move = (x) => {
-      if (!isDown) return;
-      track.scrollLeft = scrollLeft - (x - startX);
-    };
-    const end = () => {
-      if (!isDown) return;
-      isDown = false;
-      track.classList.remove("is-dragging");
-      startGalleryAutoScroll();
-    };
-
-    track.addEventListener("mousedown", (e) => start(e.pageX));
-    track.addEventListener("mousemove", (e) => move(e.pageX));
-    track.addEventListener("mouseup", end);
-    track.addEventListener("mouseleave", end);
-    track.addEventListener("touchstart", (e) => start(e.touches[0].pageX), {
-      passive: true,
+    const total = (CFG.images.gallery || []).length;
+    if (!track || !total) return;
+    galleryIndex = (galleryIndex + dir + total) % total;
+    track.scrollTo({
+      left: galleryIndex * track.clientWidth,
+      behavior: "smooth",
     });
-    track.addEventListener("touchmove", (e) => move(e.touches[0].pageX), {
-      passive: true,
-    });
-    track.addEventListener("touchend", end);
-  }
-
-  function openLightbox(index) {
-    lightboxIndex = index;
-    const lb = $("#lightbox");
-    $("#lightbox-img").src = CFG.images.gallery[lightboxIndex];
-    lb.hidden = false;
-  }
-
-  function closeLightbox() {
-    $("#lightbox").hidden = true;
-  }
-
-  function navLightbox(dir) {
-    const len = CFG.images.gallery.length;
-    lightboxIndex = (lightboxIndex + dir + len) % len;
-    $("#lightbox-img").src = CFG.images.gallery[lightboxIndex];
+    updateGalleryCounter();
   }
 
   /* ============================================================
@@ -648,36 +621,15 @@
     $$(".btn-open-gallery").forEach((btn) =>
       btn.addEventListener("click", openGallery)
     );
-    $("#gallery-close").addEventListener("click", closeGallery);
-    $("#lightbox-close").addEventListener("click", closeLightbox);
-    $("#lightbox-prev").addEventListener("click", () => navLightbox(-1));
-    $("#lightbox-next").addEventListener("click", () => navLightbox(1));
-
-    let touchX = 0;
-    const lb = $("#lightbox");
-    lb.addEventListener(
-      "touchstart",
-      (e) => {
-        touchX = e.touches[0].clientX;
-      },
-      { passive: true }
-    );
-    lb.addEventListener(
-      "touchend",
-      (e) => {
-        const dx = e.changedTouches[0].clientX - touchX;
-        if (Math.abs(dx) > 50) navLightbox(dx < 0 ? 1 : -1);
-      },
-      { passive: true }
-    );
+    const galleryClose = $("#gallery-close");
+    if (galleryClose) galleryClose.addEventListener("click", closeGallery);
 
     document.addEventListener("keydown", (e) => {
-      if (!$("#lightbox").hidden) {
-        if (e.key === "Escape") closeLightbox();
-        if (e.key === "ArrowLeft") navLightbox(-1);
-        if (e.key === "ArrowRight") navLightbox(1);
-      }
-      if (!$("#gallery-overlay").hidden && e.key === "Escape") closeGallery();
+      const page = $("#gallery-overlay");
+      if (!page || page.hidden) return;
+      if (e.key === "Escape") closeGallery();
+      if (e.key === "ArrowLeft") navGallery(-1);
+      if (e.key === "ArrowRight") navGallery(1);
     });
   }
 

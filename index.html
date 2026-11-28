@@ -153,27 +153,29 @@
               <img id="img-gp2" src="" alt="" loading="lazy" />
             </button>
           </div>
+          <button type="button" class="btn btn-maroon btn-open-gallery reveal" id="btn-open-gallery">
+            OPEN GALLERY
+          </button>
         </section>
 
-        <!-- Gallery overlay -->
-        <div class="gallery-overlay" id="gallery-overlay" hidden>
-          <button type="button" class="gallery-close" id="gallery-close" aria-label="Close gallery">×</button>
-          <div class="gallery-overlay-header">
-            <p class="label-sans">Our Moment</p>
-            <h2 class="script" id="gallery-couple-names">Putri &amp; Fahmi</h2>
-          </div>
-          <div class="gallery-track-wrap">
-            <div class="gallery-track" id="gallery-track"></div>
-          </div>
-          <p class="gallery-caption italic">To have and to hold from this day forward</p>
-        </div>
+        <!-- Gallery page (slide-in) -->
+        <div class="gallery-page" id="gallery-overlay" hidden>
+          <header class="gallery-page__header">
+            <button type="button" class="gallery-back" id="gallery-close" aria-label="Close gallery">
+              <span aria-hidden="true">‹</span> Back
+            </button>
+            <div class="gallery-page__titles">
+              <p class="label-sans">Our Moment</p>
+              <h2 class="script" id="gallery-couple-names">Putri &amp; Fahmi</h2>
+            </div>
+            <p class="gallery-page__counter" id="gallery-counter">1 / 1</p>
+          </header>
 
-        <!-- Lightbox -->
-        <div class="lightbox" id="lightbox" hidden>
-          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
-          <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">‹</button>
-          <img id="lightbox-img" src="" alt="" />
-          <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">›</button>
+          <div class="gallery-slider" id="gallery-track" tabindex="0" aria-label="Photo gallery">
+            <!-- slides diisi via JS -->
+          </div>
+
+          <p class="gallery-caption italic">Geser ke samping untuk melihat foto berikutnya</p>
         </div>
 
         <!-- ========== [7] RSVP ========== -->
