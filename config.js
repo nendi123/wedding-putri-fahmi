@@ -70,9 +70,9 @@ window.WEDDING_CONFIG = {
 
   /* ---------- Music ---------- */
   music: {
-    src: "assets/music/soundtrack.wav",
-    title: "Can't Help Falling in Love",
-    artist: "Elvis Presley",
+    src: "assets/music/music.mp3",
+    title: "Wedding Soundtrack",
+    artist: "Putri & Fahmi",
   },
 
   /* ---------- Profile intro ---------- */
