@@ -70,7 +70,7 @@ window.WEDDING_CONFIG = {
 
   /* ---------- Music ---------- */
   music: {
-    src: "assets/music/music.mp3",
+    src: "assets/music/music2.mp3",
     title: "Wedding Soundtrack",
     artist: "Putri & Fahmi",
   },
