@@ -503,11 +503,18 @@ body.is-locked .phone-frame {
   transform: translateY(-15px);
 }
 
+.opening-greeting {
+  margin: 0 0 10px;
+  line-height: 1.35;
+  text-align: center;
+}
+
 .opening-dear {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 0.95rem;
-  color: var(--muted);
+  font-size: 1.05rem;
+  font-weight: 400;
+  color: var(--maroon);
   margin: 0;
 }
 
@@ -517,7 +524,7 @@ body.is-locked .phone-frame {
   font-size: 1.2rem;
   letter-spacing: 0.01em;
   color: var(--maroon);
-  margin: 4px 0 8px;
+  margin: 0;
   text-transform: none;
 }
 
