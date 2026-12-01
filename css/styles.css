@@ -820,15 +820,16 @@ body.is-locked .phone-frame {
 .event-title {
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: 1.15rem;
   color: var(--ink);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .event-detail {
   font-family: var(--font-serif);
-  font-size: 0.95rem;
-  line-height: 1.65;
+  font-weight: 700;
+  font-size: 1.28rem;
+  line-height: 1.7;
   color: var(--ink);
 }
 
@@ -838,20 +839,26 @@ body.is-locked .phone-frame {
   padding-top: 4px;
 }
 
+.location-block .event-title {
+  font-size: 1.15rem;
+}
+
 .location-name {
   font-family: var(--font-serif);
-  font-size: 1rem;
+  font-weight: 700;
+  font-size: 1.28rem;
   color: var(--ink);
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .location-address {
   font-family: var(--font-serif);
-  font-size: 0.92rem;
+  font-weight: 700;
+  font-size: 1.2rem;
   color: var(--ink);
   margin-bottom: 20px;
-  line-height: 1.55;
-  max-width: 280px;
+  line-height: 1.65;
+  max-width: 320px;
   margin-left: auto;
 }
 
