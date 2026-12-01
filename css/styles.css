@@ -274,7 +274,7 @@ body.is-locked .phone-frame {
 
 .btn-rsvp {
   width: 100%;
-  background: #C4A094;
+  background: var(--maroon);
   color: var(--white);
   padding: 16px;
   margin-top: 8px;
@@ -282,6 +282,17 @@ body.is-locked .phone-frame {
   text-transform: none;
   letter-spacing: 0.04em;
   font-size: 0.85rem;
+  box-shadow: 0 8px 20px rgba(107, 15, 26, 0.28);
+  cursor: pointer;
+}
+
+.btn-rsvp:hover {
+  background: var(--maroon-dark);
+  opacity: 1;
+}
+
+.btn-rsvp:active {
+  transform: scale(0.98);
 }
 
 /* ---------- Monogram ---------- */
@@ -1154,24 +1165,81 @@ body.is-locked .phone-frame {
 }
 
 .radio-card {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border: 1px solid rgba(30, 26, 23, 0.35);
+  border: 1.5px solid rgba(30, 26, 23, 0.35);
   border-radius: 10px;
+  background: transparent;
   font-family: var(--font-serif);
   font-style: italic;
   font-size: 0.98rem;
   cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.radio-card:hover {
+  border-color: var(--maroon);
 }
 
 .radio-card input {
-  width: 18px;
-  height: 18px;
-  accent-color: var(--ink);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.radio-card__text {
+  flex: 1;
+  pointer-events: none;
+}
+
+.radio-card__mark {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(30, 26, 23, 0.4);
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.radio-card__mark::after {
+  content: "";
+  width: 6px;
+  height: 10px;
+  border-right: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  transform: rotate(45deg) translate(-1px, -1px);
+  transition: border-color 0.2s ease;
+}
+
+.radio-card:has(input:checked) {
+  border-color: var(--maroon);
+  background: rgba(107, 15, 26, 0.06);
+  box-shadow: 0 0 0 1px rgba(107, 15, 26, 0.15);
+}
+
+.radio-card:has(input:checked) .radio-card__mark {
+  border-color: var(--maroon);
+  background: var(--maroon);
+}
+
+.radio-card:has(input:checked) .radio-card__mark::after {
+  border-right-color: #fff;
+  border-bottom-color: #fff;
 }
 
 .form-status {
