@@ -170,9 +170,18 @@
       el.innerHTML = "";
       return;
     }
+
+    const addresses = CFG.giftAddress.addresses
+      ? CFG.giftAddress.addresses
+      : CFG.giftAddress.address
+        ? [CFG.giftAddress.address]
+        : [];
+
     el.innerHTML = `
       <p class="gift-address__title">${CFG.giftAddress.title}</p>
-      <p class="gift-address__text">${CFG.giftAddress.address}</p>`;
+      ${addresses
+        .map((addr) => `<p class="gift-address__text">${addr}</p>`)
+        .join("")}`;
   }
 
   function escapeAttr(str) {

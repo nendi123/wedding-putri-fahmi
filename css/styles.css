@@ -1451,6 +1451,12 @@ body.is-locked .phone-frame {
   white-space: pre-line;
 }
 
+.gift-address__text + .gift-address__text {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
 .gift-card__bank {
   font-family: var(--font-sans);
   font-weight: 700;

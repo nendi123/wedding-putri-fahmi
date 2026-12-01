@@ -129,8 +129,10 @@ window.WEDDING_CONFIG = {
   ],
   giftAddress: {
     title: "Send Gift",
-    address:
+    addresses: [
       "Jl. Muhamad No.36, Rt. 05 Rw. 06, Pamoyanan,\nKec. Cicendo, Kota Bandung, Jawa Barat 40173",
+      "Jl. Cipadung Rt.002 Rw.011 No.B10, Cipadung,\nCibiru, Kota Bandung (40614)",
+    ],
   },
 
   /* ---------- Social / Footer ---------- */
