@@ -606,7 +606,42 @@
   }
 
   /* ============================================================
-     6. EVENT BINDINGS
+     6. COUNTDOWN
+     ============================================================ */
+  function pad2(n) {
+    return String(Math.max(0, n)).padStart(2, "0");
+  }
+
+  function updateCountdown() {
+    const root = $("#countdown");
+    if (!root || !CFG.weddingDate) return;
+
+    const target = new Date(CFG.weddingDate).getTime();
+    const now = Date.now();
+    let diff = Math.max(0, target - now);
+
+    const days = Math.floor(diff / 86400000);
+    diff %= 86400000;
+    const hours = Math.floor(diff / 3600000);
+    diff %= 3600000;
+    const minutes = Math.floor(diff / 60000);
+
+    const daysEl = root.querySelector('[data-unit="days"]');
+    const hoursEl = root.querySelector('[data-unit="hours"]');
+    const minutesEl = root.querySelector('[data-unit="minutes"]');
+
+    if (daysEl) daysEl.textContent = String(days);
+    if (hoursEl) hoursEl.textContent = pad2(hours);
+    if (minutesEl) minutesEl.textContent = pad2(minutes);
+  }
+
+  function startCountdown() {
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  }
+
+  /* ============================================================
+     7. EVENT BINDINGS
      ============================================================ */
   function bindEvents() {
     $("#btn-open").addEventListener("click", openInvitation);
@@ -638,6 +673,7 @@
   function init() {
     applyConfig();
     bindEvents();
+    startCountdown();
     initRsvpForm();
     loadWishes();
 
