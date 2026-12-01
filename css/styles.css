@@ -890,12 +890,26 @@ body.is-locked .phone-frame {
   color: var(--ink);
 }
 
+.countdown-block {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+
+.countdown-title {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--maroon);
+  letter-spacing: 0.02em;
+  margin-bottom: 16px;
+}
+
 .countdown {
   display: flex;
   align-items: flex-start;
   justify-content: center;
   gap: 10px;
-  margin-top: 22px;
 }
 
 .countdown__item {
