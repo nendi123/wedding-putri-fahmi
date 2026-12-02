@@ -819,8 +819,7 @@ body.is-locked .phone-frame {
 }
 
 .events {
-  text-align: right;
-  padding-right: 4px;
+  text-align: center;
   margin-bottom: 8px;
 }
 
@@ -832,8 +831,9 @@ body.is-locked .phone-frame {
   font-family: var(--font-sans);
   font-weight: 700;
   font-size: 1.15rem;
-  color: var(--ink);
+  color: var(--maroon);
   margin-bottom: 8px;
+  text-align: center;
 }
 
 .event-detail {
@@ -845,7 +845,7 @@ body.is-locked .phone-frame {
 }
 
 .location-block {
-  text-align: right;
+  text-align: center;
   margin-top: 8px;
   padding-top: 4px;
 }
@@ -871,10 +871,31 @@ body.is-locked .phone-frame {
   line-height: 1.65;
   max-width: 320px;
   margin-left: auto;
+  margin-right: auto;
 }
 
 .location-block .btn {
   margin-top: 4px;
+}
+
+.invitees-block {
+  text-align: center;
+  margin-top: 36px;
+  padding-top: 8px;
+}
+
+.invitees-block .event-title {
+  margin-bottom: 10px;
+}
+
+.invitees-text {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--ink);
+  max-width: 300px;
+  margin: 0 auto;
 }
 
 .date-footer {

@@ -68,6 +68,11 @@ window.WEDDING_CONFIG = {
       "https://www.google.com/maps/search/?api=1&query=WYNS+Hotel+Soekarno+Hatta+Bandung",
   },
 
+  invitees: {
+    title: "Turut Mengundang",
+    text: "(keluarga besar Kepala Dinas Pendidikan Kab. Bandung)",
+  },
+
   /* ---------- Music ---------- */
   music: {
     src: "assets/music/music2.mp3",

@@ -104,6 +104,11 @@
     $("#location-address").textContent = CFG.location.address;
     $("#btn-maps").href = CFG.location.mapsUrl;
 
+    if (CFG.invitees) {
+      $("#invitees-title").textContent = CFG.invitees.title;
+      $("#invitees-text").textContent = CFG.invitees.text;
+    }
+
     $("#music-source").src = CFG.music.src;
     audio.load();
     $("#now-playing-text").textContent =
