@@ -106,6 +106,8 @@
 
     if (CFG.invitees) {
       $("#invitees-title").textContent = CFG.invitees.title;
+      const inviteesName = $("#invitees-name");
+      if (inviteesName) inviteesName.textContent = CFG.invitees.name || "";
       $("#invitees-text").textContent = CFG.invitees.text;
     }
 

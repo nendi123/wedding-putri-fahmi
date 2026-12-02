@@ -70,7 +70,8 @@ window.WEDDING_CONFIG = {
 
   invitees: {
     title: "Turut Mengundang",
-    text: "(keluarga besar Kepala Dinas Pendidikan Kab. Bandung)",
+    name: "Asep Kusumah, S.Sos., M.Si.",
+    text: "(Kepala Dinas Pendidikan Kab. Bandung)",
   },
 
   /* ---------- Music ---------- */
