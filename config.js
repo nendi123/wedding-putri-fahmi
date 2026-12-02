@@ -9,8 +9,8 @@ window.WEDDING_CONFIG = {
   bride: {
     nickname: "Putri",
     fullName: "Anisa Putri Purwanti, S.E.",
-    caption: "Putri bungsu dari\nIbu Inon Satiana &\nBapak Gandana (Alm)",
-    father: "Gandana (Alm)",
+    caption: "Putri bungsu dari\nIbu Inon Satiana &\nBapak Raden Gandana (Alm)",
+    father: "Raden Gandana (Alm)",
     mother: "Inon Satiana",
     instagram: "putrianisa01",
   },
@@ -124,7 +124,7 @@ window.WEDDING_CONFIG = {
       type: "bank",
       bank: "BSI",
       number: "7339712683",
-      holder: "Anissa Putri Purwanti",
+      holder: "Anisa Putri Purwanti",
     },
     {
       type: "bank",

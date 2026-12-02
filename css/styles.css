@@ -515,35 +515,40 @@ body.is-locked .phone-frame {
 }
 
 .opening-greeting {
-  margin: 0 0 10px;
-  line-height: 1.35;
+  margin: 0 0 14px;
+  line-height: 1.25;
   text-align: center;
 }
 
 .opening-dear {
+  display: block;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 400;
-  color: var(--maroon);
-  margin: 0;
+  color: var(--ink);
+  margin: 0 0 2px;
 }
 
 .opening-guest {
-  font-family: var(--font-serif);
+  display: block;
+  font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 1.2rem;
+  font-size: 1.55rem;
   letter-spacing: 0.01em;
   color: var(--maroon);
   margin: 0;
   text-transform: none;
+  line-height: 1.25;
 }
 
 .opening-invite {
-  font-size: 0.98rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.02rem;
   max-width: 280px;
-  margin: 0 auto 14px;
-  line-height: 1.45;
+  margin: 0 auto 28px;
+  line-height: 1.55;
   color: var(--ink);
 }
 
@@ -559,6 +564,8 @@ body.is-locked .phone-frame {
   width: auto;
   min-width: 220px;
   margin: 0 auto;
+  border-radius: 10px;
+  padding: 14px 28px;
 }
 
 /* ============================================================
